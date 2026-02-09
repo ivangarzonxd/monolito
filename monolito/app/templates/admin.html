@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin — Tienda</title>
+  <link rel="stylesheet" href="/static/estilos.css">
+  <style>
+    /* Ajustes específicos para el panel admin */
+    main{padding:18px;max-width:1100px;margin:0 auto}
+    .boton-grande{padding:12px 22px;font-size:16px;border-radius:8px}
+    .boton.negro{background:#000;color:#fff;border:none}
+    .admin-header{display:flex;align-items:center;justify-content:center;margin:18px 0}
+    .admin-panel{margin-top:18px}
+    .admin-actions{display:flex;gap:12px;justify-content:center;margin:18px 0}
+    .admin-actions .boton{min-width:200px}
+    .hidden{display:none}
+    .form-panel{max-width:800px;margin:0 auto}
+    table.admin-list{width:100%;border-collapse:collapse}
+    table.admin-list th, table.admin-list td{padding:8px;border-bottom:1px solid #e6e8eb;text-align:left}
+    .fila-form{display:flex;flex-wrap:wrap;gap:8px}
+    .fila-form input{flex:1;min-width:160px}
+  </style>
+</head>
+<body>
+  <!-- Header: mantener tipografía original y alinear alto al del logo -->
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--border);background:transparent">
+    <h1 id="nombre" style="margin:0">ZARA</h1>
+    <div class="zona-derecha" style="display:flex;align-items:center;gap:12px">
+      <form id="form-login-header" class="header-login" autocomplete="off" style="display:flex;gap:8px;align-items:center">
+        <input name="usuario" id="input-usuario" type="search" placeholder="Usuario" autocomplete="off">
+        <input name="contrasena" id="input-contrasena" type="password" placeholder="Contraseña" autocomplete="new-password">
+        <button type="submit" class="boton">Ingresar</button>
+      </form>
+      <div id="saludo-con-logout"></div>
+      <button id="btn-logout" class="boton secundario" style="display:none">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="admin-header">
+      <h2>Panel de administrador</h2>
+    </div>
+
+    <div class="admin-panel">
+      <div class="admin-actions" id="admin-actions">
+        <button id="accion-agregar" class="boton boton-grande negro">Agregar producto</button>
+        <button id="accion-modificar" class="boton boton-grande negro">Modificar producto</button>
+        <button id="accion-borrar" class="boton boton-grande negro">Eliminar producto</button>
+      </div>
+
+      <!-- Formulario genérico para agregar/editar -->
+      <div id="form-container" class="panel form-panel hidden">
+        <h3 id="form-titulo">Formulario</h3>
+        <div id="form-body">
+          <!-- Campos dinámicos insertados por JS -->
+        </div>
+        <div style="margin-top:12px;text-align:center">
+          <button id="form-submit" class="boton">Aceptar</button>
+          <button id="form-cancel" class="boton secundario">Cancelar</button>
+        </div>
+        <div id="form-mensaje" style="margin-top:8px"></div>
+      </div>
+
+      <!-- Contenedor de listado -->
+      <section class="panel" style="margin-top:12px">
+        <h3>Lista de productos</h3>
+        <table class="admin-list" id="tabla-productos">
+          <thead><tr><th style="width:80px">ID</th><th>Nombre</th></tr></thead>
+          <tbody id="cuerpo-productos"><tr><td colspan="2">Cargando...</td></tr></tbody>
+        </table>
+        <div style="text-align:center;margin-top:12px"><button id="btn-refrescar" class="boton">Refrescar</button></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/static/autenticacion.js"></script>
+  <script src="/static/admin.js"></script>
+</body>
+</html>

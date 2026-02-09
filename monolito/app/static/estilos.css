@@ -1,0 +1,518 @@
+/*
+  =================================================================
+  ESTILOS DE LA TIENDA - CAMISAS MACHO ALFA
+  =================================================================
+  Hoja de estilos organizada por secciones para facilitar el mantenimiento
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap'); /* Importa fuente Inter desde Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Train+One&display=swap');
+
+/* =================================================================
+   1. VARIABLES CSS
+   ================================================================= */
+:root{
+  --accent: #000000;  
+  --accent-oscuro: #727272; 
+  --muted: #6b7280; /* Color gris para textos secundarios y menos importantes */
+  --bg: #f8f9fb; /* Color de fondo general de la página */
+  --card: #ffffff; /* Color blanco para fondos de tarjetas y paneles */
+  --border: #e6e8eb; /* Color gris claro para bordes */
+  --success: #16a34a; /* Color verde para mensajes de éxito */
+  --danger: #dc2626; /* Color rojo para errores y alertas */
+  --radio: 8px; /* Radio de borde por defecto para elementos redondeados */
+  --sombra: 0 2px 6px rgba(16,24,40,0.06); /* Sombra suave para dar profundidad */
+}
+
+/* =================================================================
+   2. RESET Y ESTILOS BASE
+   ================================================================= */
+*{box-sizing:border-box} /* Aplica box-sizing a todos los elementos para incluir padding y border en el ancho total */
+html, body {
+  height: 100%;
+}
+
+body{
+  margin:0; /* Elimina el margen por defecto del navegador */
+  font-family: 'Helvetica Neue', Arial; /* Define la tipografía con fallbacks */
+  background:var(--bg); /* Aplica color de fondo usando variable CSS */
+  color:#111827; /* Color de texto principal gris oscuro */
+  -webkit-font-smoothing:antialiased; /* Mejora el renderizado de fuentes en navegadores WebKit */
+}
+
+#nombre{
+  font-family: 'Bodoni Moda', serif; /* Fuente elegante para el nombre de la tienda */
+  font-size: 7rem; /* Tamaño grande para destacar el nombre */
+  color: black; /* Color negro para el nombre */
+  margin: -1rem 0 -3.3rem 2rem; 
+  font-weight: 500;
+  letter-spacing: -2.2rem;        /* Junta las letras */
+  display:inline-block; /* Necesario para transform */ 
+  transform: scaleX(1.2 ); /* 1.05 = leve, 1.1 = moderado, 1.2 = fuerte */
+
+}
+
+/* =================================================================
+   3. HEADER Y NAVEGACIÓN
+   ================================================================= */
+.header-sobre-video{ /* Estilos del header colocado encima del video */ 
+  position:absolute; /* Lo posiciona flotando dentro del contenedor del video */ 
+  top:0;                    /* Lo pega al borde superior del video */ 
+  left:0;                   /* Lo alinea al borde izquierdo */ 
+  width:100%;               /* Hace que el header ocupe todo el ancho del video */ 
+  padding:20px 30px;        /* Espaciado interno arriba/abajo 20px, lados 30px */ 
+  display:flex;             /* Activa flexbox para organizar su contenido */ 
+  justify-content:space-between; /* Separa logo a la izquierda y zona derecha al extremo */ 
+  align-items:center;       /* Centra verticalmente los elementos del header */ 
+  z-index:20;               /* Lo coloca por encima del video y otros elementos */ 
+  background:rgba(0,0,0,0); /* Fondo negro semitransparente para legibilidad */ 
+  /*backdrop-filter: blur(4px);  Difumina el video detrás (efecto premium) */ 
+}
+
+.zona-derecha{
+  display:flex; /* Flexbox para alinear elementos del login, carrito y logout */
+  align-items:center; /* Centra verticalmente los elementos */
+  gap:12px; /* Espaciado de 12px entre elementos */
+}
+
+.separador-header{width:16px} /* Separador invisible de 16px entre formulario y carrito */
+
+/* Formulario de login en header */
+.header-login{
+  display:flex; /* Layout horizontal para inputs y botón */
+  gap:8px; /* Espacio de 8px entre inputs y botón */
+  align-items:center; /* Alinea verticalmente los controles */
+}
+
+.header-login input[type="search"], 
+.header-login input[type="password"]{
+  padding:8px 10px; /* Relleno interno del input */
+  border-radius:6px; /* Esquinas redondeadas */
+  border:1px solid #d1d5db; /* Borde gris claro */
+  font-size:13px; /* Tamaño de fuente pequeño para el header */
+  width:140px; /* Ancho fijo de 140px para los inputs */
+}
+
+.header-login button{
+  padding:8px 10px; /* Relleno del botón de login */
+  border-radius:6px; /* Esquinas redondeadas */
+}
+
+/* Saludo y logout */
+#saludo-con-logout{
+  display:flex; /* Contenedor flex para saludo y botón logout */
+  align-items:center; /* Centra verticalmente */
+  gap:8px; /* Espacio entre saludo y botón */
+  margin-right:6px; /* Margen derecho para separar del siguiente elemento */
+}
+
+#saludo-con-logout #saludo-usuario{
+  font-weight:600; /* Texto en negrita para el saludo */
+  color:#0f172a; /* Color gris muy oscuro casi negro */
+}
+
+#btn-logout{display:none} /* Botón de logout oculto por defecto, se muestra con JavaScript al loguearse */
+
+/* Carrito en header */
+#resumen-carrito{font-weight:700} /* Texto del carrito en negrita para destacarlo */
+#carrito{margin-top:12px} /* Margen superior del carrito */
+
+/* =================================================================
+   4. BANNER DE VIDEO
+   ================================================================= */
+.video-banner{
+  width:100%;
+  height:100%;        /* El marco donde se recorta el video */
+  overflow:hidden;    
+  position:relative;
+}
+
+.video-banner video{
+  width:100%;
+  height:100%;
+  object-fit:cover;        /* El video llena el marco sin deformarse */
+  object-position:center center; /* Muestra el centro vertical del video */
+}
+
+.categorias-overlay{                     /* Capa que se coloca encima del video */
+  position:absolute;                     /* Se posiciona de forma flotante dentro del banner */
+  bottom:0;                              /* Se pega al borde inferior del video */
+  width:100%;                            /* Ocupa todo el ancho del banner */
+  height:60px;                           /* Altura fija del área donde van las categorías */
+  background:rgba(0,0,0,0);          /* Fondo negro semitransparente para oscurecer el video */
+  backdrop-filter: blur(5px);            /* Desenfoque del video detrás (efecto moderno y elegante) */
+  display:flex;                          /* Activa flexbox para organizar el contenido */
+  align-items:center;                    /* Centra verticalmente los botones dentro del overlay */
+  justify-content:center;                /* Centra horizontalmente los botones */
+}
+
+.categorias-overlay .cat-buttons{        /* Contenedor de los botones dentro del overlay */
+  display:flex;                          /* Activa flexbox para organizar los botones */
+  justify-content:center;                /* Centra los botones horizontalmente */
+  gap:10px;                              /* Espacio uniforme entre cada botón */
+}
+
+/* =================================================================
+   5. LAYOUT PRINCIPAL
+   ================================================================= */
+main{flex:1} /* El área principal ocupa todo el espacio disponible */
+
+.contenedor{
+  display:flex; /* Layout flexbox para organizar columnas */
+  gap:16px; /* Espacio de 16px entre columnas */
+}
+
+.seccion-productos{flex:1} /* La sección de productos ocupa todo el espacio disponible */
+
+aside{width:260px} /* Ancho fijo de 260px para el sidebar */
+
+#seccion-principal{
+  display:block; /* Muestra como bloque */
+  padding:16px; /* Espaciado interno de 16px */
+}
+
+/* =================================================================
+   6. PANELES Y TABLAS
+   ================================================================= */
+.panel{
+  background:var(--card); /* Fondo blanco para el panel */
+  padding:12px; /* Espaciado interno de 12px */
+  border:1px solid var(--border); /* Borde gris claro */
+  border-radius:var(--radio); /* Esquinas redondeadas usando la variable */
+}
+
+#nav-categorias-top.panel{
+  background:transparent; /* Fondo transparente para navegación */
+  border:none; /* Sin borde */
+  box-shadow:none; /* Sin sombra */
+  padding:12px; /* Mantiene el padding interno */
+}
+
+#productos.panel{
+  background:transparent; /* Fondo transparente para el contenedor de productos */
+  border:none; /* Sin borde */
+  box-shadow:none; /* Sin sombra */
+  padding:12px; /* Mantiene el padding interno */
+}
+
+table{
+  width:100%; /* Tabla ocupa todo el ancho disponible */
+  border-collapse:collapse; /* Colapsa los bordes de las celdas */
+}
+
+th,td{
+  padding:10px; /* Espaciado interno de celdas */
+  border-bottom:1px solid #f3f4f6; /* Línea inferior gris muy clara */
+  text-align:left; /* Alinea el texto a la izquierda */
+}
+
+th{
+  background:#fafafa; /* Fondo gris muy claro para encabezados */
+  color:var(--muted); /* Color de texto gris para encabezados */
+  font-size:13px; /* Tamaño de fuente pequeño para encabezados */
+}
+
+/* =================================================================
+   7. BOTONES
+   ================================================================= */
+.boton{
+  background:var(--accent); /* Fondo azul principal */
+  color:#fff; /* Texto blanco */
+  border:none; /* Sin borde */
+  padding:8px 12px; /* Espaciado interno 8px vertical, 12px horizontal */
+  border-radius:6px; /* Esquinas redondeadas */
+  cursor:pointer; /* Cursor de mano al pasar por encima */
+  font-weight:600; /* Texto en semi-negrita */
+}
+
+.boton:hover{background:var(--accent-oscuro)} /* Color azul más oscuro al pasar el ratón */
+
+.boton.secundario{
+  background:#eef2ff; /* Fondo azul muy claro para botones secundarios */
+  color:var(--accent); /* Texto azul */
+  border:1px solid rgba(43,124,255,0.12); /* Borde azul semi-transparente */
+}
+
+/* Botones de talla */
+.talla-btn{
+  background: #ffffff;
+  color: #111827;
+  border: 2px solid #d1d5db;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 12px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.talla-btn:hover:not(:disabled){
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+  transform: scale(1.05);
+}
+
+.talla-btn:disabled{
+  background: #f9fafb;
+  color: #9ca3af;
+  border-color: #e5e7eb;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.producto-tallas{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* =================================================================
+   8. CATEGORÍAS
+   ================================================================= */
+#categorias{
+  background:transparent; /* Fondo transparente del contenedor de categorías */
+  border:none; /* Sin borde */
+  box-shadow:none; /* Sin sombra */
+  padding:12px; /* Espaciado interno de 12px */
+  border-radius:0; /* Sin esquinas redondeadas */
+  margin:16px; /* Margen exterior de 16px */
+}
+
+.cat-buttons{
+  display:flex; /* Layout flexbox para los botones */
+  flex-direction:row; /* Disposición horizontal */
+  gap:12px; /* Espacio de 12px entre botones */
+  flex-wrap:wrap; /* Permite que los botones se ajusten a múltiples líneas */
+  align-items:center; /* Centra verticalmente */
+  justify-content:center; /* Centra horizontalmente */
+}
+
+.cat-btn{
+  background:transparent; /* Fondo transparente para botones de categoría */
+  border:none; /* Sin borde */
+  padding:8px 12px; /* Espaciado interno */
+  border-radius:0; /* Sin esquinas redondeadas */
+  text-align:center; /* Texto centrado */
+  cursor:pointer; /* Cursor de mano */
+  font-weight:600; /* Texto en semi-negrita */
+  color: black; /* Texto negro */
+  font-size: 1.40rem; /* Tamaño de fuente más grande para visibilidad */
+}
+
+.cat-btn:hover{background:transparent} /* Mantiene fondo transparente al hacer hover */
+
+.cat-btn.active{
+  font-weight:700; /* Texto más grueso para categoría activa */
+  text-decoration:underline; /* Subrayado para indicar categoría activa */
+  color:#000000; /* Texto negro */
+}
+
+/* =================================================================
+   9. PRODUCTOS
+   ================================================================= */
+#titulo-productos{
+  text-align: center; /* Centra el título horizontalmente */
+  margin-top:0; /* Elimina el margen superior */
+}
+
+.productos-grid{
+  display:grid; /* Usa CSS Grid para el layout de productos */
+  grid-template-columns:repeat(4,1fr); /* 4 columnas de igual ancho en pantallas grandes */
+  gap:0px; /* Espacio de 0px entre tarjetas */
+}
+
+/* Tarjeta de producto */
+.producto-card{
+  border:1px solid var(--border); /* Borde gris claro */
+  border-radius:10px; /* Esquinas redondeadas */
+  overflow:hidden; /* Oculta contenido que se desborda */
+  background:var(--card); /* Fondo blanco */
+  height:600px; /* Altura fija de 460px para todas las tarjetas */
+  position:relative; /* Posicionamiento relativo para elementos absolutos internos */
+  clip-path: polygon(5% 0, 100% 0, 95% 100%, 0% 100%); /* Forma de tarjeta con bordes inclinados */
+  row-gap: 20px; /* espacio entre filas */ 
+  column-gap: 0; /* sin espacio entre columnas */
+}
+
+.producto-img{
+  width:100%; /* Ocupa todo el ancho de la tarjeta */
+  height:100%; /* Ocupa todo el alto de la tarjeta */
+  display:block; /* Muestra como bloque */
+  background:linear-gradient(135deg,#eef2ff,#fff); /* Degradado azul claro como fondo por defecto */
+}
+
+.producto-img img{
+  width:100%; /* Imagen ocupa todo el ancho */
+  height:100%; /* Imagen ocupa todo el alto */
+  object-fit:cover; /* La imagen cubre el área recortando si es necesario */
+  display:block; /* Elimina espacios en blanco debajo de la imagen */
+}
+
+/* Transición suave al cambiar la imagen por hover (JS controla opacidad) */
+.producto-img img{
+  transition: opacity 600ms ease;
+  -webkit-transition: opacity 600ms ease;
+  will-change: opacity;
+}
+
+/* Degradado para mejorar legibilidad del texto */
+.producto-card::after{
+  content:''; /* Pseudo-elemento vacío */
+  position:absolute; /* Posición absoluta sobre la imagen */
+  left:0;right:0;bottom:0; /* Se extiende de izquierda a derecha y desde abajo */
+  height:48%; /* Ocupa el 48% inferior de la tarjeta */
+  background:linear-gradient(transparent, rgba(0,0,0,0.55)); /* Degradado de transparente a negro semi-transparente */
+  pointer-events:none; /* No interfiere con clicks en botones */
+}
+
+.producto-card .producto-nombre,
+.producto-card .producto-precio,
+.producto-card .boton{
+  position:relative; /* Posición relativa para */
+  z-index:2; /* Asegura que estén por encima del degradado */
+}
+
+.producto-card .producto-nombre{
+  position:absolute; /* Posición absoluta dentro de la tarjeta */
+  left:12px;right:12px; /* Márgenes laterales de 12px */
+  bottom:56px; /* Posicionado a 56px desde abajo */
+  margin:0; /* Sin margen adicional */
+  color:#ffffff; /* Texto blanco */
+  font-size:16px; /* Tamaño de fuente 16px */
+  font-weight:700; /* Texto en negrita */
+}
+
+.producto-card .producto-precio{
+  position:absolute; /* Posición absoluta dentro de la tarjeta */
+  left:12px;right:12px; /* Márgenes laterales de 12px */
+  bottom:34px; /* Posicionado a 34px desde abajo */
+  color:#ffffff; /* Texto blanco */
+}
+
+.producto-card .boton{
+  position:absolute; /* Posición absoluta dentro de la tarjeta */
+  right:12px; /* Alineado a 12px del borde derecho */
+  bottom:10px; /* Posicionado a 10px desde abajo */
+  background:rgba(255,255,255,0.95); /* Fondo blanco semi-transparente */
+  color:var(--accent-oscuro); /* Texto azul oscuro */
+  border-radius:6px; /* Esquinas redondeadas */
+  padding:6px 10px; /* Espaciado interno reducido */
+}
+
+/* Contenedor de acciones (botón + tallas) */
+.producto-card > div:last-child {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  z-index: 3;
+}
+
+/* Contenedor de tallas */
+.producto-tallas{
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: 6px;
+  margin-bottom: 4px;
+  margin-top: 0;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  max-height: 120px;
+  overflow-y: auto;
+  box-shadow: none;
+  width: max-content;
+  min-width: 90px;
+}
+
+
+/* =================================================================
+   10. MENSAJES
+   ================================================================= */
+#mensaje-login{
+  color:#c23; /* Color rojo para mensajes de error de login */
+  margin:16px 0; /* Margen vertical de 16px */
+}
+
+#mensaje-procesado{
+  color:green; /* Color verde para mensajes de confirmación */
+  margin-top:8px; /* Margen superior de 8px */
+}
+
+/* =================================================================
+   11. FOOTER
+   ================================================================= */
+footer{
+  padding:14px; /* Espaciado interno de 14px */
+  text-align:center; /* Texto centrado */
+  color:var(--muted); /* Color gris para texto secundario */
+  font-size:13px; /* Tamaño de fuente pequeño */
+}
+
+/* =================================================================
+   12. MEDIA QUERIES - RESPONSIVE
+   ================================================================= */
+
+/* Tablets y pantallas medianas (hasta 1000px) */
+@media(max-width:1000px){
+  .productos-grid{grid-template-columns:repeat(2,1fr)} /* Reduce a 2 columnas en tablets */
+}
+
+/* Tablets y pantallas medianas (hasta 900px) */
+@media(max-width:900px){
+  .contenedor{flex-direction:column} /* Cambia a disposición vertical */
+  aside{width:100%} /* Sidebar ocupa todo el ancho */
+}
+
+/* Móviles (hasta 720px) */
+@media(max-width:720px){
+  .header-login input[type="text"], 
+  .header-login input[type="password"]{width:100px} /* Inputs más estrechos en móvil */
+  .zona-derecha{gap:8px} /* Reduce el espacio entre elementos del header */
+  .productos-grid{grid-template-columns:1fr} /* Una sola columna en móvil */
+  .header-login input{width:90px} /* Inputs aún más pequeños */
+  #nav-categorias-top{padding:10px} /* Reduce padding de navegación */
+  .cat-buttons{justify-content:flex-start} /* Alinea botones de categoría al inicio */
+}
+
+/* =================================================================
+   FOOTER - estilos para pie de página completo
+   ================================================================= */
+.site-footer{
+  background:#0f172a;
+  color:#e6eef6;
+  padding:40px 16px;
+  font-size:14px;
+}
+.site-footer .container{max-width:1200px;margin:0 auto;padding:0 16px}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:24px;align-items:start}
+.footer-brand h2{font-family:'Bodoni Moda',serif;font-size:2rem;margin:0}
+.muted{color:var(--muted)}
+.social{margin-top:12px}
+.social-link{display:inline-block;margin-right:8px;color:inherit;text-decoration:none;padding:6px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.04);opacity:0.95}
+.social-link:hover{opacity:1}
+.footer-nav h3,.footer-legal h3,.footer-support h3{margin:0 0 8px 0;font-size:15px}
+.footer-nav ul,.footer-legal ul,.footer-support ul{list-style:none;padding:0;margin:6px 0}
+.footer-nav a,.footer-legal a,.footer-support a{color:inherit;text-decoration:none;display:block;padding:4px 0}
+.newsletter-footer{margin-top:12px;display:flex;gap:8px}
+.newsletter-footer input{padding:8px;border-radius:6px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+.newsletter-footer .boton{padding:8px 10px}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.04);margin-top:28px;padding-top:18px}
+.bottom-grid{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.payments{font-size:13px}
+#back-to-top{background:transparent;color:inherit;border:1px solid rgba(255,255,255,0.06);padding:8px 10px;border-radius:6px}
+
+@media(max-width:900px){
+  .footer-grid{grid-template-columns:1fr;gap:18px}
+  .newsletter-footer{flex-direction:column;align-items:stretch}
+  .bottom-grid{flex-direction:column;align-items:flex-start;gap:8px}
+}
+
+
