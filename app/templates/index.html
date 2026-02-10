@@ -1,0 +1,209 @@
+
+<!--
+	index.html
+	Página principal de la tienda. Todo el frontend, AJAX y estructura básica.
+	Incluye login/logout y carga de productos por AJAX.
+-->
+<!doctype html>
+<html lang="es">
+<head>
+	<!-- Metadatos y enlace a CSS -->
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Tienda de Ropa - Interfaz</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body>
+	
+	<!-- BANNER DE VIDEO -->
+<section class="video-banner">
+    
+    <!-- CABECERA -->
+    <header class="header-sobre-video">
+        <h1 id="nombre">ZARA</h1>
+        <div class="zona-derecha">
+
+            <!-- Formulario de login -->
+            <form id="form-login-header" class="header-login" autocomplete="off">
+                <input name="usuario" id="input-usuario" type="search" placeholder="Usuario" autocomplete="off">
+                <input name="contrasena" id="input-contrasena" type="password" placeholder="Contraseña" autocomplete="new-password">
+                <button type="submit" class="boton">Ingresar</button>
+            </form>
+
+            <div class="separador-header"></div>
+
+            <!-- Resumen del carrito -->
+            <div id="resumen-carrito">Cesta: 0 artículos</div>
+
+            <!-- Botón logout -->
+            <button id="btn-logout" class="boton">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <!-- VIDEO -->
+    <video autoplay loop muted playsinline>
+        <source src="/static/videos/videoHero.mp4" type="video/mp4">
+    </video>
+
+    <!-- CATEGORÍAS -->
+    <div class="categorias-overlay">
+        <div id="categorias" class="cat-buttons"></div>
+    </div>
+
+</section> <!-- 🔥 ESTE ES EL ÚNICO cierre correcto del banner -->
+
+
+<!-- CONTENIDO PRINCIPAL -->
+<main>
+
+    <!-- Mensaje login/logout -->
+    <div id="mensaje-login"></div>
+
+    <div class="contenedor">
+
+        <section class="seccion-productos">
+
+            <!-- Productos dinámicos -->
+            <div id="productos" class="panel productos-grid">
+                <!-- Se cargan por AJAX -->
+            </div>
+
+            <!-- Mensaje de confirmación -->
+            <div id="mensaje-procesado"></div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<!-- PIE DE PÁGINA -->
+<footer class="site-footer">
+    <div class="footer-top">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h2 id="footer-name">ZARA</h2>
+                <p class="muted">Tienda de ropa con selección curada. Envíos a todo el país, cambios y devoluciones sencillas.</p>
+                <div class="social" aria-label="Redes sociales">
+                    <a href="#" aria-label="Instagram" class="social-link">Instagram</a>
+                    <a href="#" aria-label="Facebook" class="social-link">Facebook</a>
+                    <a href="#" aria-label="TikTok" class="social-link">TikTok</a>
+                    <a href="#" aria-label="YouTube" class="social-link">YouTube</a>
+                </div>
+            </div>
+
+            <nav class="footer-nav" aria-label="Enlaces de compra">
+                <h3>Comprar</h3>
+                <ul>
+                    <li><a href="#">Novedades</a></li>
+                    <li><a href="#">Ofertas</a></li>
+                    <li><a href="#">Colecciones</a></li>
+                    <li><a href="#">Tarjetas regalo</a></li>
+                </ul>
+            </nav>
+
+            <div class="footer-legal" aria-label="Información legal">
+                <h3>Información legal</h3>
+                <ul>
+                    <li><a href="#">Aviso legal</a></li>
+                    <li><a href="#">Política de privacidad</a></li>
+                    <li><a href="#">Política de cookies</a></li>
+                    <li><a href="#">Términos y condiciones</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-support" aria-label="Atención al cliente">
+                <h3>Atención al cliente</h3>
+                <ul>
+                    <li><a href="#">Contacto</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Envíos y devoluciones</a></li>
+                </ul>
+
+                <form id="newsletter-footer" class="newsletter-footer" aria-label="Suscripción newsletter">
+                    <label for="newsletter-email" class="visually-hidden">Correo electrónico</label>
+                    <input type="email" id="newsletter-email" name="email" placeholder="Tu correo" required>
+                    <button class="boton" type="submit">Suscribirme</button>
+                    <div id="newsletter-msg" class="muted" aria-live="polite"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="container bottom-grid">
+            <div class="payments muted">Métodos de pago: Visa · Mastercard · PayPal</div>
+            <div class="copyright muted">© 2026 Tienda de Ropa. Todos los derechos reservados.</div>
+            <button id="back-to-top" class="boton">Arriba</button>
+        </div>
+    </div>
+</footer>
+
+<script>
+// Footer: newsletter (simulado) y botón volver arriba
+document.getElementById('newsletter-footer')?.addEventListener('submit', function(e){
+    e.preventDefault();
+    const email = document.getElementById('newsletter-email').value.trim();
+    const msg = document.getElementById('newsletter-msg');
+    if(!email){ msg.textContent = 'Introduce un correo válido.'; msg.style.color = getComputedStyle(document.documentElement).getPropertyValue('--danger') || '#c23'; return; }
+    msg.textContent = 'Gracias. Te hemos enviado un correo de confirmación (simulado).';
+    msg.style.color = getComputedStyle(document.documentElement).getPropertyValue('--success') || '#16a34a';
+    this.reset();
+});
+
+document.getElementById('back-to-top')?.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+
+<!-- JS -->
+<script src="/static/autenticacion.js"></script>
+<script>
+// Comprobar si hay mantenimiento activo y, si lo hay, inyectar sólo el fragmento
+(function(){
+    async function comprobarMantenimiento(){
+        try{
+            const res = await fetch('/mantenimiento', { cache: 'no-store' });
+            if(res.status === 503){
+                const texto = await res.text();
+                // Parsear el HTML devuelto y extraer sólo la tarjeta de mantenimiento
+                let fragmentHTML = '';
+                try{
+                    const dp = new DOMParser();
+                    const doc = dp.parseFromString(texto, 'text/html');
+                    // buscar un elemento representativo (.card) dentro del body
+                    const tarjeta = doc.querySelector('.card') || doc.body;
+                    fragmentHTML = tarjeta.innerHTML || doc.body.innerHTML;
+                }catch(err){
+                    fragmentHTML = texto; // fallback: usar todo el HTML
+                }
+
+                const seccion = document.querySelector('.seccion-productos');
+                if(seccion){
+                    // Crear un wrapper limpio para evitar insertar <html>/<head>/<body>
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'mantenimiento-card';
+                    wrapper.innerHTML = fragmentHTML;
+                    // Insertar el wrapper al inicio de la sección, antes de los productos
+                    const productosEl = seccion.querySelector('#productos');
+                    if(productosEl) seccion.insertBefore(wrapper, productosEl);
+                    else seccion.appendChild(wrapper);
+                    seccion.classList.add('en-mantenimiento');
+                    window._tiendaEnMantenimiento = true;
+                }
+            } else {
+                window._tiendaEnMantenimiento = false;
+            }
+        }catch(e){
+            console.warn('Error comprobando mantenimiento:', e);
+        }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', comprobarMantenimiento);
+    else comprobarMantenimiento();
+})();
+</script>
+<script src="/static/productos.js"></script>
+
+</body>
+</html>
